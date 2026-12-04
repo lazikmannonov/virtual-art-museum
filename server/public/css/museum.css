@@ -112,3 +112,30 @@ body {
         right: 12px;
     }
 }
+/* =====================================
+   IPHONE — AUTO LANDSCAPE VIEW
+===================================== */
+
+body.auto-landscape #museum,
+body.auto-landscape #characterSelector,
+body.auto-landscape #artworkViewer {
+    position: fixed;
+    top: 0;
+    left: 100vw;
+    width: 100dvh;
+    height: 100dvw;
+    transform: rotate(90deg);
+    transform-origin: top left;
+}
+
+body.auto-landscape #museum canvas {
+    width: 100%;
+    height: 100%;
+}
+
+body.auto-landscape #characterSelector,
+body.auto-landscape #artworkViewer {
+    inset: auto;
+    overflow: auto;
+}
+
