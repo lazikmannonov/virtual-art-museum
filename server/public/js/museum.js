@@ -120,15 +120,28 @@ function updateLandscapeMode() {
         '(orientation: portrait)'
     ).matches;
 
-    landscapeNotice.style.display =
-        isMobile && portrait ? 'flex' : 'none';
+    const shouldRotate = isMobile && portrait;
+
+    document.body.classList.toggle(
+        'auto-landscape',
+        shouldRotate
+    );
+
+    landscapeNotice.style.display = 'none';
+
+    const width = shouldRotate
+        ? window.innerHeight
+        : window.innerWidth;
+
+    const height = shouldRotate
+        ? window.innerWidth
+        : window.innerHeight;
+
+    camera.aspect = width / height;
+    camera.updateProjectionMatrix();
+
+    renderer.setSize(width, height);
 }
-
-updateLandscapeMode();
-
-window.addEventListener('orientationchange', updateLandscapeMode);
-window.addEventListener('resize', updateLandscapeMode);
-
 // ==========================================
 // STUDIYA MUHITI (aks-sado va yumshoq yorug‘lik)
 // Qo‘shimcha import kerak emas
