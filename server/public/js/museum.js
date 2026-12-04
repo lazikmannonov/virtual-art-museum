@@ -1274,7 +1274,7 @@ const enlargedImage = document.createElement('img');
 enlargedImage.style.cssText = `
     display: block;
     max-width: 100%;
-    max-height: 88vh;
+    max-height: 88dvh;
     width: auto;
     height: auto;
     object-fit: contain;
@@ -1513,13 +1513,6 @@ characterSelector.id = 'characterSelector';
 const selectorStyle = document.createElement('style');
 
 selectorStyle.textContent = `
-    #characterSelector {
-        position: fixed;
-        inset: 0;
-        z-index: 20000;
-        display: flex;
-        align-items: center;
-        justify-content: center;
         padding: 20px;
         overflow-y: auto;
         background:
@@ -1534,6 +1527,7 @@ selectorStyle.textContent = `
         max-width: 1000px;
         padding: 42px 35px;
         text-align: center;
+        margin: auto;
         background: rgba(255,255,255,0.88);
         border: 1px solid #e6dfd1;
         border-radius: 22px;
@@ -1664,6 +1658,18 @@ selectorStyle.textContent = `
         .character-preview {
             height: 115px;
         }
+        
+     @media (orientation: landscape) and (max-height: 500px) {
+    #characterSelector { padding: 8px; }
+    .character-panel { padding: 14px 18px; }
+    .character-eyebrow { margin-bottom: 6px; }
+    .character-panel h1 { font-size: 22px; }
+    .character-subtitle { margin: 6px 0 12px; }
+    #characterOptions { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; }
+    .character-card:last-child { grid-column: auto; width: auto; }
+    .character-preview { height: 80px; margin-bottom: 6px; }
+    #startMuseum { margin-top: 12px; padding: 11px 36px; }
+}
     }
 `;
 
