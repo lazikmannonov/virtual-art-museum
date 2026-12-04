@@ -112,30 +112,19 @@ body {
         right: 12px;
     }
 }
-/* =====================================
-   IPHONE — AUTO LANDSCAPE VIEW
-===================================== */
 
 body.auto-landscape #museum,
 body.auto-landscape #characterSelector,
 body.auto-landscape #artworkViewer {
-    position: fixed;
-    top: 0;
-    left: 100vw;
-    width: 100dvh;
-    height: 100dvw;
+    position: fixed !important;
+    top: 0 !important;
+    left: 100% !important;
+    right: auto !important;
+    bottom: auto !important;
+    width: 100vh !important;
+    width: 100dvh !important;
+    height: 100vw !important;
+    height: 100dvw !important;
     transform: rotate(90deg);
     transform-origin: top left;
 }
-
-body.auto-landscape #museum canvas {
-    width: 100%;
-    height: 100%;
-}
-
-body.auto-landscape #characterSelector,
-body.auto-landscape #artworkViewer {
-    inset: auto;
-    overflow: auto;
-}
-
