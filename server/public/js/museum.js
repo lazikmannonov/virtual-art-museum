@@ -41,8 +41,6 @@ renderer.setPixelRatio(
     Math.min(window.devicePixelRatio || 1, maxPixelRatio)
 );
 
-renderer.setSize(window.innerWidth, window.innerHeight);
-
 // Telefonda soyalar o‘chiriladi
 renderer.shadowMap.enabled = !isMobile;
 renderer.shadowMap.type = THREE.PCFShadowMap;
@@ -115,33 +113,37 @@ landscapeNotice.innerHTML = `
 
 document.body.appendChild(landscapeNotice);
 
-function updateLandscapeMode() {
-    const portrait = window.matchMedia(
-        '(orientation: portrait)'
-    ).matches;
+const museumEl = document.getElementById('museum');
+const portraitQuery = window.matchMedia('(orientation: portrait)');
 
-    const shouldRotate = isMobile && portrait;
+function resizeRenderer() {
+    const w = museumEl.clientWidth;
+    const h = museumEl.clientHeight;
+    if (!w || !h) return;
 
-    document.body.classList.toggle(
-        'auto-landscape',
-        shouldRotate
-    );
-
-    landscapeNotice.style.display = 'none';
-
-    const width = shouldRotate
-        ? window.innerHeight
-        : window.innerWidth;
-
-    const height = shouldRotate
-        ? window.innerWidth
-        : window.innerHeight;
-
-    camera.aspect = width / height;
+    camera.aspect = w / h;
     camera.updateProjectionMatrix();
-
-    renderer.setSize(width, height);
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, maxPixelRatio));
+    renderer.setSize(w, h, false); // canvas o'lchamini CSS boshqaradi
 }
+
+function updateLandscapeMode() {
+    document.body.classList.toggle('auto-landscape', isMobile && portraitQuery.matches);
+    resizeRenderer();
+}
+
+function updateLandscapeSoon() {
+    updateLandscapeMode();
+    setTimeout(updateLandscapeMode, 150);   // iOS kech yangilanadi
+    setTimeout(updateLandscapeMode, 500);
+}
+
+portraitQuery.addEventListener('change', updateLandscapeSoon);
+window.addEventListener('orientationchange', updateLandscapeSoon);
+new ResizeObserver(resizeRenderer).observe(museumEl);
+
+updateLandscapeMode(); // sahifa ochilganda ham
+
 // ==========================================
 // STUDIYA MUHITI (aks-sado va yumshoq yorug‘lik)
 // Qo‘shimcha import kerak emas
